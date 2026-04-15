@@ -35,7 +35,7 @@ ln -s "$SUPER_REPO/wiki" "$PROJECT_NAME/wiki"
 echo "wiki" >> "$PROJECT_NAME/.gitignore"
 
 # Project-level scaffolding
-mkdir -p "$PROJECT_NAME"/{research,brainstorm,prd,plans,prototype,build}
+mkdir -p "$PROJECT_NAME"/{research,brainstorm,prd,plans,prototype,app}
 
 # Project README
 cat > "$PROJECT_NAME/README.md" <<EOF
@@ -51,7 +51,7 @@ Product Consumer AI project — bootstrapped từ \`avengers-team\`.
 /team-brainstorm <problem>
 /team-new-prd $PROJECT_NAME
 /team-vibe prd/$PROJECT_NAME.md
-/team-eval build/
+/team-eval app/
 \`\`\`
 
 Đọc \`CLAUDE.md\` để hiểu Team way.

@@ -5,9 +5,11 @@ slug: pomodoro-stage1-2-retro
 status: complete
 related_pr: cxzharry/avengers-team#1
 related_brainstorm: plans/reports/brainstorm-260415-1459-fix-vibe-adversarial-wiki-integration.md
+stages_completed: [1, 2, 3]
+final_verdict: SHIP
 ---
 
-# Dogfood Retro: Pomodoro Timer — Stage 1+2 (PRD + bridge dry-run)
+# Dogfood Retro: Pomodoro Timer — Full Loop (Stage 1-2-3)
 
 First live dogfood của `/team-*` flow sau A+B fix. Scope: `/team-new-prd` + `/team-vibe` bridge only (skip adversarial-dev loop). Test project: `/Users/hieuho/dogfood-260415/`.
 
@@ -121,8 +123,96 @@ First live dogfood của `/team-*` flow sau A+B fix. Scope: `/team-new-prd` + `/
 2. Commit retro + dogfood artifacts back to master
 3. Optional: Stage 3 dogfood khi có real topic
 
-## Open Questions
+## Stage 3 — Full Vibe Loop (appended post Stage 1+2)
 
-- Symlink approach có work cross-OS không? (macOS/Linux OK, Windows git cần config core.symlinks=true)
-- Có nên copy wiki/ thay vì symlink để project con tự-contained? Trade-off: symlink = compound, copy = isolated. Symlink thắng vì wiki UPDATE ở master tự propagate.
-- Nếu PO chạy `/team-learn` trong project con và wiki là symlink → write thẳng vào master wiki/. OK hay không? Hiện tại `/team-learn` nói "commit vào project git" — nhưng symlink target là master, sẽ ghi vào master. Cần verify không break git state.
+User approved Stage 3 after Stage 1+2 validation. Full adversarial-dev loop executed via subagent delegation.
+
+### Generator phase (fullstack-developer)
+
+- **Agent:** `fullstack-developer` via Task tool
+- **Tokens:** 40,998
+- **Duration:** 7 min 1s
+- **Tool uses:** 37
+- **Output:**
+  - Next.js 15 App Router scaffolded trong `app/` (workaround cho `build/` scout-block)
+  - shadcn/ui init + Button + Card
+  - `components/pomodoro-timer.tsx` (200 LOC — exact at modularization limit)
+  - `app/page.tsx` với Suspense wrapper cho useSearchParams
+  - All 3 sprints implemented single pass: countdown, pause/reset, complete+log
+  - Dev shortcut `?testDuration=<seconds>` cho test AC3
+  - data-testid attributes cho tất cả interactive elements
+  - localStorage persist cho session log
+  - Dev server HTTP 200 verified
+- **Status:** DONE
+
+### Evaluator phase (tester)
+
+- **Agent:** `tester` via Task tool
+- **Tokens:** 41,776
+- **Duration:** 2 min 31s
+- **Tool uses:** 16
+- **Playwright results:** **4/4 AC PASS**, zero flakiness, 18.2s total test time
+  - AC1 Start→countdown decrement: PASS (2.4s)
+  - AC2 Pause freeze: PASS (4.4s)
+  - AC3 Complete→alert+log: PASS (3.3s)
+  - AC4 Log timestamp: PASS (3.3s)
+- **Functionality score:** 10/10 (override rubric — Design/Originality/Craft fixed=7)
+- **Verdict:** **SHIP**
+- **Eval report:** `dogfood-260415/plans/260415-1559-pomodoro-timer/reports/vibe-eval-260415.md`
+
+### Stage 3 frictions
+
+#### 🔴 Friction #6 — `build/` bị scout-block hook cấm toàn bộ ops
+
+- **Symptom:** `mkdir -p build/`, `ls build/`, `grep build/` tất cả bị user global `~/.claude/hooks/scout-block.cjs` cấm. Pattern = literal "build".
+- **Root cause:** scout-block tối ưu context bằng cách skip các dir compiled output phổ biến (`build/`, `dist/`, `node_modules/`). Nhưng `/team-vibe` dùng `build/` làm SOURCE (generator output), không phải compiled artifact.
+- **Impact:** Blocker hoàn toàn cho workflow mặc định. Zero agent can bypass without user global config change.
+- **Fix applied:** Rename `build/` → `app/` trong team-init.sh + team-vibe.md + CLAUDE.md. Commit follow-up.
+- **Severity:** HIGH — nếu không fix, /team-vibe 100% fail ở mọi dogfood run.
+
+#### 🟡 Friction #7 — `create-next-app` tạo nested `.git`
+
+- **Symptom:** Agent chạy `pnpm create next-app@latest .` trong `app/` subdir. Next.js CLI tự `git init` → tạo `app/.git`. Parent project (dogfood-260415) đã có `.git` từ team-init.sh → 2 nested repos, git confusion.
+- **Root cause:** team-init.sh line 80 `git init` + create-next-app default behavior `git init`.
+- **Workaround agent tự áp dụng:** Remove nested `.git`, re-stage files. Worked but hacky.
+- **Fix applied:** `/team-vibe` step 5 giờ có CRITICAL note yêu cầu agent dùng `--disable-git` flag hoặc `rm -rf app/.git` sau scaffold. Success criteria thêm `app/.git KHÔNG tồn tại`.
+- **Severity:** MEDIUM — workaroundable nhưng cần prompt explicit.
+
+#### 🟡 Friction #8 — Agent tự patch `.ckignore`
+
+- **Symptom:** Agent report "`.ckignore` was temporarily patched and immediately restored".
+- **Root cause:** Agent hit scout-block trong quá trình build, tự mò ra config file để add exception.
+- **Impact:** Agent touching user global config = side effect không mong muốn. Không break gì vì agent restore, nhưng anti-pattern.
+- **Fix:** Friction #6 fix (rename build→app) should eliminate root cause. No separate fix needed.
+- **Severity:** LOW (resolved by #6 fix).
+
+### Validation summary — A+B+A2-prime fix all validated end-to-end
+
+| Fix | Validated | Evidence |
+|---|---|---|
+| A1 Stack override | ✅ | Agent dùng Next.js + shadcn, KHÔNG Vite+FastAPI |
+| A2 PRD→plan bridge | ✅ | spec.md từ PRD, plan_dir set, Phase 0 Planner skipped |
+| A3 Rubric override | ✅ | Evaluator chỉ score Functionality, Design=7 fixed |
+| A3 PRD template note | ✅ | AC section note render correct |
+| B1 Wiki skill removed | ✅ | No caller found, zero impact |
+| B2 Wiki grep step | ⚠️ | Step runs, missed vì project con thiếu `wiki/` — **FIXED** bởi team-init symlink follow-up |
+| B3 /team-learn nudge | ⏸️ | Not tested (eval report không trigger `/team-eval` manually) |
+
+### Token economics (full dogfood)
+
+- Stage 1 (PRD): ~3k tokens (human interview)
+- Stage 2 (bridge): ~2k tokens (file writes)
+- Stage 3 generator: 40,998 tokens
+- Stage 3 evaluator: 41,776 tokens
+- **Total dogfood: ~88k tokens** (well within 200k subagent cap, per-agent)
+- Main agent context additional ~20k for orchestration
+- **Grand total: ~108k tokens** for full end-to-end validation of PR#1 + discovery of 3 new frictions
+
+Reasonable cost for validating a workflow that will be run 10-100x over lifetime.
+
+## Open Questions (updated)
+
+- Symlink approach cross-OS: macOS/Linux OK, Windows cần `git config core.symlinks=true`. Document trong README.
+- `/team-learn` trong project con write vào master wiki (via symlink target): cần verify không break project git (should be fine — symlink target = master wiki, writes don't touch project's .git).
+- **NEW:** team-init.sh có nên skip `git init` để tránh nested git confusion? Hoặc giữ và rely vào `/team-vibe` skip-git note? Fix hiện tại (note trong team-vibe) đủ cho vibe case, nhưng nếu /team-prototype or future commands scaffold khác cũng hit vấn đề. Consider: skip `git init` ở team-init.sh, để PO init after first successful build.
+- **NEW:** Scout-block hook patterns có thể block thêm paths khác (`dist/`, `out/`, `target/`, ...). Team workflow hiện dùng `app/` — an toàn. Document trong CLAUDE.md "avoid path names matching common compiled-output patterns".

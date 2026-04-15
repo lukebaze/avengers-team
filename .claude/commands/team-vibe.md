@@ -40,12 +40,16 @@ PRD path: **$ARGUMENTS**
    - `devops` (Cloudflare)
    - `shadcn-ui-design` (UI)
 
-5. **Delegate** cho `fullstack-developer` agent để build vào `build/`.
+5. **Delegate** cho `fullstack-developer` agent để build vào `app/`.
+
+   **CRITICAL — avoid nested git:** project đã có `.git` từ `team-init.sh`. Khi scaffold Next.js/framework vào `app/`, agent **phải** skip nested git init — dùng `--disable-git` (create-next-app) hoặc equivalent flag, hoặc `rm -rf app/.git` sau scaffold. KHÔNG để `app/.git` tồn tại.
+
+   **Friction note:** tên dir `build/` bị scout-block hook (global optimization) cấm read/write. Dùng `app/` thay thế (team-init.sh đã dùng `app/` mặc định).
 
 6. **Run adversarial-dev loop** với `plan_dir` từ step 3:
    - Adversarial-dev detect plan có sẵn → **SKIP Phase 0 Planner**.
    - Convert `spec.md` sprint breakdown thành contracts.
-   - Generator sprint → build feature vào `build/`.
+   - Generator sprint → build feature vào `app/`.
    - Evaluator → Playwright test theo acceptance criteria.
    - **Rubric override (CRITICAL):** chỉ score **Functionality** từ PRD acceptance criteria. Design Quality / Originality / Craft → fixed = 7 (pass). PRD không spec design thì evaluator KHÔNG được gate vibe loop bằng taste. PO chạy `/team-eval` riêng nếu cần UX audit.
    - Loop đến khi Functionality pass hết acceptance criteria HOẶC max 3 retries.
@@ -66,6 +70,7 @@ PRD path: **$ARGUMENTS**
 - `plans/{date}-{slug}/spec.md` tồn tại, chứa sprint breakdown từ PRD
 - Tất cả acceptance criteria từ PRD pass Playwright test
 - App chạy được local (`pnpm dev` hoặc `next dev`)
-- `build/` có README hướng dẫn deploy Cloudflare
+- `app/` có README hướng dẫn deploy Cloudflare
+- `app/.git` KHÔNG tồn tại (no nested git)
 - Eval report saved `{plan_dir}/reports/vibe-eval-{date}.md`
-- `build/package.json` có Next.js (không phải Vite)
+- `app/package.json` có Next.js (không phải Vite)

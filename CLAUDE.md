@@ -53,7 +53,7 @@ my-product/
 ├── research/        # output /team-research
 ├── prd/             # output /team-new-prd
 ├── plans/           # output planner
-├── build/           # output /team-vibe (Next.js + Cloudflare Workers)
+├── app/             # output /team-vibe (Next.js + Cloudflare Workers) — renamed from build/ to avoid scout-block hook
 ├── prototype/       # output /team-prototype
 └── retro.md         # PO viết khi xong, contribute về master wiki
 ```
