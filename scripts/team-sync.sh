@@ -37,7 +37,7 @@ for path in CLAUDE.md .claude templates; do
     CHANGED=1
     echo ""
     echo "📝 DIFF in $path:"
-    cat /tmp/team-sync-diff.txt | sed 's/^/   /'
+    sed 's/^/   /' < /tmp/team-sync-diff.txt
     echo ""
     echo "   → review từng file rồi cp thủ công nếu muốn pull master version"
   fi

@@ -16,7 +16,7 @@ jobs:
         with:
           globs: |
             **/*.md
-            !.claude/skills/**
+            !.claude/**
             !node_modules
 
   validate-frontmatter:
