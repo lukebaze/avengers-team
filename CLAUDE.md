@@ -1,42 +1,32 @@
 # Product Consumer AI — Avengers-Repo
 
-> Source of truth cho workflow đội Product Consumer AI.
-> File này được Claude Code auto-load mọi session trong project con.
+> Source of truth cho workflow đội Product (PM/Designer/Dev). Auto-load mọi session.
+> **Human docs:** `README.md`. **Wiki:** `wiki/README.md`. CLAUDE.md này chỉ cho agent.
 
 ## 1. Context
 
-**Team:** Product (PM) + Designer + Developer.
-**MVP scope:** Workflow nội bộ đội Product trước, mở rộng full team sau.
-
-**2 Goals:**
-- **G1** — PO ship được product truyền thống: (a) vibe-code app, hoặc (b) PRD + prototype.
-- **G2** — PO ship được AI Agent với specific knowledge domain.
-
-**2 Painpoints cần giải:**
-- **P1** — AI usage hiện là cá nhân, không có chuẩn chung.
-- **P2** — Skill gap, AI mới chỉ dùng cho research, chưa dùng để deliver.
+- **Team:** Product (PM) + Designer + Developer.
+- **Deliverables:** vibe-code app | PRD + prototype spec | vertical AI agent.
+- **Non-negotiable:** `karpathy-guidelines` mandatory, slash command first, deliverable-driven.
 
 ## 2. Working principles (MANDATORY)
 
 ### 2.1 Karpathy guidelines — auto-activate every session
 Trước khi làm BẤT KỲ task nào, activate skill `karpathy-guidelines`. 4 rules ép buộc:
 
-1. **Surgical changes only** — không bundle nhiều thay đổi không liên quan.
-2. **Surface assumptions** — mọi suggestion phải nói rõ giả định ngầm.
-3. **No overcomplication** — không generate code/doc "phòng hờ tương lai".
-4. **Verifiable success criteria** — mọi deliverable phải kèm cách verify.
+1. **Surgical changes only** — không bundle thay đổi không liên quan.
+2. **Surface assumptions** — mọi suggestion nói rõ giả định ngầm.
+3. **No overcomplication** — không generate "phòng hờ tương lai".
+4. **Verifiable success criteria** — mọi deliverable kèm cách verify.
 
 ### 2.2 YAGNI / KISS / DRY
-PRD 1 trang, không 10 trang. Code đơn giản, không clever. Không lặp lại logic.
+Không build trước khi cần. Đơn giản hơn clever. Không lặp logic.
 
 ### 2.3 PO-first
-Ưu tiên dùng **slash command** (`/team-*`) thay vì freestyle prompt. Slash command đã được opinionated cho Team way.
+Ưu tiên slash command (`/team-*`) thay vì freestyle prompt. Command đã opinionated.
 
 ### 2.4 Deliverable-driven
-Mọi session phải hướng tới 1 trong 3 deliverable:
-- **Vibe-code app** (chạy được)
-- **PRD + prototype spec** (Designer/Dev pickup)
-- **Vertical AI Agent** (skill đi sâu vào domain hẹp — phase 2)
+Mọi session phải hướng tới 1 trong 3 deliverable ở §1. Không ship kết quả lạc scope.
 
 ## 3. Workflow routing
 
@@ -44,94 +34,53 @@ Mọi session phải hướng tới 1 trong 3 deliverable:
 |---|---|---|
 | Research thị trường/user/competitor | `/team-research <topic>` | `research` skill + `researcher` agent |
 | Brainstorm ý tưởng | `/team-brainstorm <problem>` | `brainstorm` skill + `brainstormer` agent |
-| Viết PRD 1 trang | `/team-new-prd <product>` | `plan` skill + `planner` agent + template |
-| Vibe-code từ PRD | `/team-vibe <prd-path>` | **MANDATORY** `adversarial-dev` skill + `fullstack-developer` |
+| Viết PRD 1 trang | `/team-new-prd <product>` | `plan` skill + `planner` agent |
+| Vibe-code từ PRD | `/team-vibe <prd-path>` | **MANDATORY** `adversarial-dev` + `fullstack-developer` |
 | Eval app vibe-code | `/team-eval <build-path>` | `adversarial-dev` evaluator + `tester` |
-| Lên spec prototype cho Dev | `/team-prototype <prd-path>` | `ui-ux-designer` agent + `shadcn-ui-design` |
-| Ingest knowledge mới vào master wiki | `/team-learn <topic-or-source>` | `researcher` + `code-reviewer` (evaluator) + `wiki` skill |
+| Spec prototype cho Dev | `/team-prototype <prd-path>` | `ui-ux-designer` + `shadcn-ui-design` |
+| Ingest knowledge vào wiki | `/team-learn <topic-or-source>` | `researcher` + `code-reviewer` evaluator |
 
-**Quy tắc:** PO không biết chọn command nào → đọc lại bảng này, KHÔNG freestyle.
+**Quy tắc:** PO không biết chọn command nào → đọc bảng này, KHÔNG freestyle.
 
-### 3.1 Knowledge ingestion pipeline
-
-Master wiki phải **nở theo thời gian** từ nhiều nguồn (web, paper, repo khác, session learning). Pipeline:
-
-```
-source → /team-learn → research → evaluator → PO confirm → wiki/{category}/
-```
-
-Evaluator check 5 tiêu chí: uniqueness, quality, fit, reusability, karpathy compliance. Verdict INGEST/REFINE/REJECT. Chi tiết trong `.claude/commands/team-learn.md`.
+Task-specific quality bars (PRD checklist, acceptance criteria...) sống trong `templates/*.md` và `.claude/commands/team-*.md` — agent load khi invoke command, không cần duplicate ở đây.
 
 ## 4. Folder conventions (project con)
 
 ```
 my-product/
-├── CLAUDE.md # inherit từ avengers-repo qua team-init
-├── .claude/ # agents/skills/commands inherit
-├── research/ # output từ /team-research
-├── prd/ # output từ /team-new-prd
-├── plans/ # output từ planner
-├── build/ # output từ /team-vibe (Next.js + Cloudflare Workers)
-├── prototype/ # output từ /team-prototype
-└── retro.md # PO viết khi xong, contribute về master wiki
+├── CLAUDE.md        # inherit từ avengers-repo qua team-init
+├── .claude/         # agents/skills/commands inherit
+├── research/        # output /team-research
+├── prd/             # output /team-new-prd
+├── plans/           # output planner
+├── build/           # output /team-vibe (Next.js + Cloudflare Workers)
+├── prototype/       # output /team-prototype
+└── retro.md         # PO viết khi xong, contribute về master wiki
 ```
 
-## 5. Quality bars
-
-### 5.1 PRD checklist (1 trang, không hơn)
-- [ ] Problem (user pain cụ thể)
-- [ ] Users (ai dùng, persona ngắn)
-- [ ] Success metrics (số đo được)
-- [ ] Scope (bullet, ≤7 items)
-- [ ] Out-of-scope (bullet, ≤5 items)
-- [ ] Acceptance criteria (testable, dùng cho `/team-eval`)
-
-### 5.2 Research checklist
-- [ ] Sources (≥3, có link)
-- [ ] Key findings (bullet, ngắn)
-- [ ] Implications (so what)
-- [ ] Open questions
-
-### 5.3 Vibe-code acceptance
-- [ ] Pass `/team-eval` (adversarial-dev evaluator)
-- [ ] Mọi acceptance criteria từ PRD đều test pass
-- [ ] Deploy được lên Cloudflare Workers (stack default)
-
-## 6. Stack defaults
+## 5. Stack defaults
 
 - **Vibe-code:** Next.js (App Router) + Cloudflare Workers
 - **UI:** shadcn/ui + Tailwind
 - **Hosting:** Cloudflare (Workers, Pages, R2, D1)
-- Lý do: simple, edge-first, miễn phí cho MVP.
 
-PO không tự đổi stack trừ khi có lý do nghiêm túc — viết vào PRD.
+Đổi stack chỉ khi có justification ghi trong PRD.
 
-## 7. Wiki contribution (about LLM Wiki pipeline — chi tiết sau)
+## 6. Skills auto-activate
 
-- Sau khi project xong → PO viết `retro.md` ngắn (what worked / what didn't / pattern reusable).
-- Maintainer pull retro về `wiki/retros/` của master.
-- Pattern reusable lên `wiki/patterns/`.
-- Domain knowledge tích luỹ vào `wiki/domain/`.
+- **Mandatory every session:** `karpathy-guidelines`
+- **Mandatory cho `/team-vibe`:** `adversarial-dev`
+- **Rest:** discover trong `.claude/skills/`, activate khi command yêu cầu.
 
-## 8. Reuse stack (ClaudeKit skills khuyến khích)
+## 7. Behavioral guardrails
 
-Đã có sẵn trong `.claude/skills/`:
-- `karpathy-guidelines` — MANDATORY auto-activate
-- `adversarial-dev` — vibe-code Generator→Evaluator loop
-- `research`, `plan`, `brainstorm` — core PO workflow
-- `web-frameworks`, `devops`, `shadcn-ui-design` — stack execution
-- `wiki` — LLM wiki pipeline (sẽ define chi tiết sau)
-- `verify`, `cook`, `claude-md` — quality + onboarding
-
-## 9. Behavioral guardrails (đọc kỹ)
-
-- KHÔNG tự thêm agent/skill mới vào project con — request maintainer thêm vào master.
+- KHÔNG tự thêm agent/skill mới vào project con — request maintainer cập nhật master.
 - KHÔNG generate code/doc "for future" — chỉ build cái cần ngay.
 - KHÔNG skip `/team-eval` sau `/team-vibe` — bắt buộc loop.
-- KHÔNG viết PRD dài >1 trang — cắt bớt scope.
-- KHÔNG dùng stack khác Next.js + Cloudflare trừ khi có justification trong PRD.
+- KHÔNG viết PRD dài >1 trang — cắt scope.
+- KHÔNG dùng stack khác mặc định trừ khi PRD có justification.
+- KHÔNG edit wiki/ trực tiếp — dùng `/team-learn` để có evaluator kiểm soát.
 
 ---
 
-**Maintainer:** @cxzharry (phase 1, sẽ recruit lieutenants sau 2-3 tháng).
-**Contribution:** PR vào master, cần 1 approval từ maintainer.
+**Maintainer:** @cxzharry. **Contribution:** PR vào master, 1 approval.
