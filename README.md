@@ -1,4 +1,4 @@
-# Team Product Super-Repo
+# Team Product Avengers-Repo
 
 Source of truth cho workflow đội **Product Consumer AI** .
 
@@ -14,7 +14,7 @@ Repo chứa agents, skills, slash commands, templates và wiki để PO ship đ�
 
 ## Quick start
 
-### 1. Clone super-repo
+### 1. Clone avengers-repo
 ```bash
 git clone https://github.com/cxzharry/avengers-team.git ~/team-superrepo
 ```

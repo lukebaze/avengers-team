@@ -1,4 +1,4 @@
-# Product Consumer AI — Super-Repo
+# Product Consumer AI — Avengers-Repo
 
 > Source of truth cho workflow đội Product Consumer AI.
 > File này được Claude Code auto-load mọi session trong project con.
@@ -55,7 +55,7 @@ Mọi session phải hướng tới 1 trong 3 deliverable:
 
 ```
 my-product/
-├── CLAUDE.md # inherit từ super-repo qua team-init
+├── CLAUDE.md # inherit từ avengers-repo qua team-init
 ├── .claude/ # agents/skills/commands inherit
 ├── research/ # output từ /team-research
 ├── prd/ # output từ /team-new-prd

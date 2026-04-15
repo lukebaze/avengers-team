@@ -1,7 +1,7 @@
 # Pattern: 1-Page PRD
 
 _Promoted: 2026-04-14_
-_Source: team super-repo MVP design_
+_Source: team avengers-repo MVP design_
 
 ## Problem
 PRD truyền thống dài 5-10 trang → PO yếu viết ko nổi, dev không đọc, AI ko parse được tốt.
@@ -29,7 +29,7 @@ PRD ép xuống 1 trang với 6 mục bắt buộc:
 - Hệ thống enterprise có 50+ stakeholders
 
 ## Template
-Xem `templates/prd.md` trong super-repo.
+Xem `templates/prd.md` trong avengers-repo.
 
 ## Anti-patterns cần tránh
 - Persona dài 1 trang riêng → cắt còn 2 dòng

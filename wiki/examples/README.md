@@ -1,6 +1,6 @@
 # Examples
 
-Case studies thực: "PO X đã build Y trong Z giờ qua super-repo".
+Case studies thực: "PO X đã build Y trong Z giờ qua avengers-repo".
 
 ## Index
 _(empty — fill khi có project đầu tiên dogfood)_

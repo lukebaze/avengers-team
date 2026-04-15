@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# team-init.sh — bootstrap Team project mới từ super-repo
+# team-init.sh — bootstrap Team project mới từ avengers-repo
 # Usage: team-init.sh <project-name>
 
 set -euo pipefail
@@ -15,7 +15,7 @@ if [ -e "$PROJECT_NAME" ]; then
   exit 1
 fi
 
-# Resolve super-repo root (script lives in scripts/)
+# Resolve avengers-repo root (script lives in scripts/)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SUPER_REPO="$(cd "$SCRIPT_DIR/.." && pwd)"
 
@@ -51,7 +51,7 @@ Product Consumer AI project — bootstrapped từ \`avengers-team\`.
 
 Đọc \`CLAUDE.md\` để hiểu Team way.
 
-## Update từ super-repo
+## Update từ avengers-repo
 \`\`\`bash
 $SUPER_REPO/scripts/team-sync.sh
 \`\`\`
@@ -72,7 +72,7 @@ _Fill khi project xong. Sẽ contribute về master wiki/retros/_
 ## Reusable patterns
 -
 
-## Recommendation cho master super-repo
+## Recommendation cho master avengers-repo
 -
 EOF
 

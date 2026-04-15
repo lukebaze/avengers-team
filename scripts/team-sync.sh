@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# team-sync.sh — diff-only report giữa local project và master super-repo
+# team-sync.sh — diff-only report giữa local project và master avengers-repo
 # KHÔNG ghi đè. PO tự copy file nào muốn pull.
 # Usage: chạy trong root của project con.
 
@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SUPER_REPO="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 if [ ! -f "$SUPER_REPO/CLAUDE.md" ] || [ ! -d "$SUPER_REPO/.claude" ]; then
-  echo "ERROR: super-repo không hợp lệ tại $SUPER_REPO (thiếu CLAUDE.md hoặc .claude/)"
+  echo "ERROR: avengers-repo không hợp lệ tại $SUPER_REPO (thiếu CLAUDE.md hoặc .claude/)"
   exit 1
 fi
 

@@ -11,7 +11,7 @@ _(empty)_
 - What worked
 - What didn't
 - Reusable patterns (promote lên `patterns/` nếu xuất hiện ≥2 lần)
-- Recommendation cho master super-repo
+- Recommendation cho master avengers-repo
 
 ## Workflow
 1. PO viết `retro.md` trong project con (template có sẵn từ `team-init`)
