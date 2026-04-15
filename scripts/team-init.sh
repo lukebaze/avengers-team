@@ -23,11 +23,16 @@ echo "→ Bootstrapping $PROJECT_NAME từ $SUPER_REPO"
 
 mkdir -p "$PROJECT_NAME"
 
-# Copy curated content (no wiki, no scripts, no .github)
+# Copy curated content (no scripts, no .github)
 cp -r "$SUPER_REPO/.claude" "$PROJECT_NAME/.claude"
 cp -r "$SUPER_REPO/templates" "$PROJECT_NAME/templates"
 cp "$SUPER_REPO/CLAUDE.md" "$PROJECT_NAME/CLAUDE.md"
 cp "$SUPER_REPO/.gitignore" "$PROJECT_NAME/.gitignore"
+
+# Symlink master wiki — enables /team-research|brainstorm|new-prd wiki grep
+# to work from project cwd. /team-learn writes go to master wiki (intended).
+ln -s "$SUPER_REPO/wiki" "$PROJECT_NAME/wiki"
+echo "wiki" >> "$PROJECT_NAME/.gitignore"
 
 # Project-level scaffolding
 mkdir -p "$PROJECT_NAME"/{research,brainstorm,prd,plans,prototype,build}
