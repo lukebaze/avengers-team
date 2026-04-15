@@ -20,6 +20,7 @@ Build path: **$ARGUMENTS**
  - Bugs phát hiện
  - Recommendation: ship / fix-then-ship / rebuild
 7. **Nếu fail** → đề xuất prompt cụ thể để feed lại `/team-vibe`.
+8. **Wiki nudge (compound knowledge):** cuối report, in suggestion: `"💡 Ingest learnings vào master wiki: /team-learn 'retro: {slug}' — đặc biệt nếu có bug/pattern reusable."`
 
 ## Karpathy guardrails
 - KHÔNG soft pass — fail là fail.

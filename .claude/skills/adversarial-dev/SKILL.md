@@ -74,7 +74,7 @@ Based on: [coleam00/adversarial-dev](https://github.com/coleam00/adversarial-dev
 - Organize features into numbered sprints (aim for 5-10 sprints)
 - Each sprint must define specific, testable behaviors
 - Include design language/visual identity for frontend
-- Tech stack: React + Vite (frontend) + FastAPI + SQLite (backend) — unless user specifies otherwise
+- Tech stack: Next.js (App Router) + Cloudflare Workers + shadcn/ui + Tailwind — unless PRD specifies otherwise
 
 **Spec format:**
 ```markdown
@@ -131,10 +131,13 @@ For each sprint, before implementation:
 - Do NOT self-evaluate — trust the evaluator entirely
 - On retry: read evaluator feedback, decide whether to REFINE or PIVOT approach
 
-**Tech stack (default):**
-- Frontend: React + Vite + TypeScript
-- Backend: FastAPI + SQLite
-- Styling: Tailwind CSS
+**Tech stack (default — Team Product Consumer AI):**
+- Framework: Next.js (App Router) + TypeScript
+- Runtime: Cloudflare Workers / Pages
+- UI: shadcn/ui + Tailwind CSS
+- Storage: Cloudflare D1 / R2 (if needed)
+
+Override only if PRD explicitly specifies a different stack.
 
 ## Phase 3: Evaluator (Adversarial Testing)
 
@@ -250,7 +253,7 @@ Override defaults via arguments:
 | `--max-retries` | 3 | Max retries per sprint |
 | `--pass-threshold` | 7 | Min score to pass (1-10) |
 | `--skip-negotiation` | false | Skip contract negotiation phase |
-| `--stack` | react-fastapi | Tech stack preset |
+| `--stack` | nextjs-cloudflare | Tech stack preset |
 | `--auto` | false | Skip user approval gates |
 
 ## Key Principles

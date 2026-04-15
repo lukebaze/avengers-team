@@ -10,15 +10,16 @@ Topic cần research: **$ARGUMENTS**
 ## Steps (bắt buộc theo thứ tự)
 
 1. **Activate** skill `karpathy-guidelines` đầu tiên.
-2. **Activate** skill `research`.
-3. **Delegate** cho agent `researcher` để gather sources (≥3 nguồn có link).
-4. **Output** vào `research/{date}-{slug}.md` theo template `templates/research-report.md`:
+2. **Wiki lookup (compound knowledge):** chạy bash `grep -rl -i -E "<2-3 keyword từ $ARGUMENTS>" wiki/ 2>/dev/null | head -3`. Nếu có match → read top 3 file, cite trong "Key findings" với prefix `[wiki:<path>]`. Nếu không match → note "no wiki hit" trong report, tiếp tục.
+3. **Activate** skill `research`.
+4. **Delegate** cho agent `researcher` để gather sources (≥3 nguồn có link).
+5. **Output** vào `research/{date}-{slug}.md` theo template `templates/research-report.md`:
  - Goal
  - Sources (≥3, có link)
  - Key findings (bullet)
  - Implications (so what — actionable)
  - Open questions
-5. **Verify** checklist cuối file.
+6. **Verify** checklist cuối file.
 
 ## Karpathy guardrails
 - KHÔNG generate finding không có nguồn.

@@ -24,7 +24,10 @@
 - <không làm 1>
 - <không làm 2>
 
-## Acceptance criteria (dùng cho `/team-eval`)
+## Acceptance criteria (dùng cho `/team-eval` + `/team-vibe`)
+
+> Note: list này làm **Functionality rubric** cho adversarial-dev evaluator trong `/team-vibe`. Design/Originality/Craft KHÔNG gate vibe loop — chạy `/team-eval` riêng nếu cần UX audit.
+
 - [ ] <criterion 1, testable bằng Playwright>
 - [ ] <criterion 2>
 - [ ] <criterion 3>
