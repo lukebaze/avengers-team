@@ -48,8 +48,19 @@ Mọi session phải hướng tới 1 trong 3 deliverable:
 | Vibe-code từ PRD | `/team-vibe <prd-path>` | **MANDATORY** `adversarial-dev` skill + `fullstack-developer` |
 | Eval app vibe-code | `/team-eval <build-path>` | `adversarial-dev` evaluator + `tester` |
 | Lên spec prototype cho Dev | `/team-prototype <prd-path>` | `ui-ux-designer` agent + `shadcn-ui-design` |
+| Ingest knowledge mới vào master wiki | `/team-learn <topic-or-source>` | `researcher` + `code-reviewer` (evaluator) + `wiki` skill |
 
 **Quy tắc:** PO không biết chọn command nào → đọc lại bảng này, KHÔNG freestyle.
+
+### 3.1 Knowledge ingestion pipeline
+
+Master wiki phải **nở theo thời gian** từ nhiều nguồn (web, paper, repo khác, session learning). Pipeline:
+
+```
+source → /team-learn → research → evaluator → PO confirm → wiki/{category}/
+```
+
+Evaluator check 5 tiêu chí: uniqueness, quality, fit, reusability, karpathy compliance. Verdict INGEST/REFINE/REJECT. Chi tiết trong `.claude/commands/team-learn.md`.
 
 ## 4. Folder conventions (project con)
 

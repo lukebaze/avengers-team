@@ -36,6 +36,7 @@ cd my-product
 /team-vibe <prd-path> # vibe-code app (adversarial-dev loop)
 /team-eval <build-path> # eval app
 /team-prototype <prd-path> # prototype spec cho Dev
+/team-learn <topic-or-source> # ingest knowledge vào master wiki
 ```
 
 ### 4. Sync update từ master
