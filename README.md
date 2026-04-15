@@ -16,12 +16,12 @@ Repo chứa agents, skills, slash commands, templates và wiki để PO ship đ�
 
 ### 1. Clone avengers-repo
 ```bash
-git clone https://github.com/cxzharry/avengers-team.git ~/team-superrepo
+git clone https://github.com/cxzharry/avengers-team.git ~/avengers-team
 ```
 
 ### 2. Init project mới
 ```bash
-~/team-superrepo/scripts/team-init.sh my-product
+~/avengers-team/scripts/team-init.sh my-product
 cd my-product
 ```
 
@@ -40,7 +40,7 @@ cd my-product
 
 ### 4. Sync update từ master
 ```bash
-~/team-superrepo/scripts/team-sync.sh
+~/avengers-team/scripts/team-sync.sh
 ```
 Diff-only report, không tự overwrite. PO chọn file nào pull thủ công.
 
